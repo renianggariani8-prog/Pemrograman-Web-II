@@ -1,0 +1,5 @@
+.git
+.git/**
+.env
+.env.*
+config/seed_user.php
