@@ -19,7 +19,7 @@ if ($id_booking <= 0) {
     die("ID pemesanan tidak valid.");
 }
 
-// Ambil data pemesanan milik pengguna yang sedang login
+
 $stmt = mysqli_prepare($conn, "
     SELECT id_booking, kode_booking, total_harga, status_booking
     FROM bookings

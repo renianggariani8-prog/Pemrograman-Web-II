@@ -19,7 +19,6 @@ if ($id_booking <= 0) {
     die("ID pemesanan tidak valid.");
 }
 
-// Ambil data booking milik pelanggan yang sedang login
 $stmt = mysqli_prepare($conn, "
     SELECT id_booking, kode_booking, total_harga, status_booking
     FROM bookings
@@ -37,7 +36,6 @@ if (!$booking) {
 
 $error = "";
 
-// Proses konfirmasi pembayaran
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $metode = $_POST['metode_pembayaran'] ?? '';
 
@@ -49,7 +47,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
             mysqli_begin_transaction($conn);
 
-            // Periksa apakah pembayaran untuk booking ini sudah ada
             $stmt = mysqli_prepare($conn, "
                 SELECT id_payment
                 FROM payments
@@ -68,7 +65,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $total = (float) $booking['total_harga'];
 
-            // Simpan pembayaran
             $stmt = mysqli_prepare($conn, "
                 INSERT INTO payments
                 (id_booking, metode_pembayaran, jumlah_bayar)
@@ -82,7 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             mysqli_stmt_close($stmt);
 
-            // Ubah status booking
+            
             $stmt = mysqli_prepare($conn, "
                 UPDATE bookings
                 SET status_booking = 'Menunggu Verifikasi'
@@ -108,7 +104,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Perbarui tampilan status setelah pembayaran
 $stmt = mysqli_prepare($conn, "
     SELECT status_booking
     FROM bookings
